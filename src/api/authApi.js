@@ -2,8 +2,9 @@
 // login round-trip against a small local directory. Swap the body of
 // `login` for a real POST /api/v1/auth/login call once the backend exposes one.
 const DEMO_USERS = [
-  { username: 'underwriter', password: 'password123', name: 'Jordan Reyes', role: 'Senior Underwriter' },
-  { username: 'demo', password: 'demo1234', name: 'Demo User', role: 'Underwriter' },
+  { username: 'underwriter', password: 'password123', name: 'Manu Upadhayay', role: 'Senior Underwriter' },
+  { username: 'manu', password: 'manu', name: 'Manu Upadhayay', role: 'Senior Underwriter' },
+  { username: 'subh', password: 'subh', name: 'Subhranshu Mohapatra', role: 'Underwriter' },
 ]
 
 export function login({ username, password }) {

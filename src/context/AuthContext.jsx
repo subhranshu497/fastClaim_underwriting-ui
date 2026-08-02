@@ -1,40 +1,22 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { login as loginRequest } from '../api/authApi'
+import { createContext, useContext, useMemo } from 'react'
+import { useAuth0 } from '@auth0/auth0-react'
 
 const AuthContext = createContext(null)
-const STORAGE_KEY = 'fastclaim.session'
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [isInitializing, setIsInitializing] = useState(true)
+  const { user, isAuthenticated, isLoading, loginWithRedirect, logout: auth0Logout } = useAuth0()
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored) {
-      try {
-        setUser(JSON.parse(stored))
-      } catch {
-        window.localStorage.removeItem(STORAGE_KEY)
-      }
-    }
-    setIsInitializing(false)
-  }, [])
-
-  async function login(credentials) {
-    const loggedInUser = await loginRequest(credentials)
-    setUser(loggedInUser)
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(loggedInUser))
-    return loggedInUser
+  function login(returnTo) {
+    return loginWithRedirect({ appState: { returnTo } })
   }
 
   function logout() {
-    setUser(null)
-    window.localStorage.removeItem(STORAGE_KEY)
+    auth0Logout({ logoutParams: { returnTo: window.location.origin } })
   }
 
   const value = useMemo(
-    () => ({ user, isAuthenticated: Boolean(user), isInitializing, login, logout }),
-    [user, isInitializing]
+    () => ({ user, isAuthenticated, isInitializing: isLoading, login, logout }),
+    [user, isAuthenticated, isLoading]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
