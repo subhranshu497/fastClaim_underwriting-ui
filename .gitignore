@@ -11,3 +11,6 @@ npm-debug.log*
 .auth0-mcp-state.json
 
 .auth0-mcp-writes.log
+
+# Local Netlify folder
+.netlify
