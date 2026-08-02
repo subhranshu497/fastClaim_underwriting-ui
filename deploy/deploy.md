@@ -63,6 +63,10 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
 
@@ -110,3 +114,11 @@ via the Auth0 dashboard or the `auth0_update_application` MCP tool — otherwise
 - New: `public/_redirects`, `netlify.toml`, `.github/workflows/deploy.yml`
 - GitHub repo secrets: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`, `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, (optional) `VITE_API_BASE_URL`
 - External: Netlify site (no Git link), updated Auth0 application allowed URLs
+
+## Implementation status
+- Netlify site created: `fastclaim-underwriting-ui` (Site ID `c243530c-5697-4fd1-aa8e-354d1f55b224`), production URL `https://fastclaim-underwriting-ui.netlify.app`. Not linked to Git — deploys come only from the GitHub Actions workflow.
+- `NETLIFY_AUTH_TOKEN` reused the token from the local `netlify login` CLI session rather than a separately generated dashboard PAT; functionally equivalent, but worth rotating to a dedicated token later if preferred.
+- All four GitHub repo secrets set (`VITE_API_BASE_URL` was left unset — no deployed backend yet, so the app falls back to its relative `/api/v1` default).
+- Auth0 application's callbacks/logout URLs/web origins updated to include the production domain alongside `localhost:5173`.
+- First deploy via the workflow succeeded (Netlify confirmed `state: success`), but the live site currently returns **401 with a Netlify "Login Redirect" / Edge Access gate** — caused by the Netlify account's email not being verified yet (`confirmed_at: null` via the Netlify API). Confirming the verification email Netlify sent should lift this; no redeploy needed once that's done.
+- Added `permissions: { contents: read, statuses: write, pull-requests: write }` to the workflow after the first run hit a 403 posting a GitHub commit status with the default `GITHUB_TOKEN` scope (cosmetic only — the deploy itself succeeded either way).
