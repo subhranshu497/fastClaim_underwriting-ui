@@ -1,0 +1,200 @@
+.pending-claims {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.pending-claims__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.pending-claims__header h2 {
+  font-size: 1.15rem;
+}
+
+.pending-claims__filters {
+  display: flex;
+  gap: var(--space-2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.pending-claims__filters button {
+  border: none;
+  background: none;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.pending-claims__filters button.is-active {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.pending-claims__empty {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: var(--space-5);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pending-claims__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.claim-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.claim-card--highlighted {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(47, 182, 132, 0.15);
+}
+
+.claim-card__summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.claim-card__summary-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.88rem;
+  flex-wrap: wrap;
+}
+
+.claim-card__muted {
+  color: var(--color-text-muted);
+}
+
+.claim-card__summary-side {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.claim-card__chevron {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+.claim-card__details {
+  padding: 0 var(--space-5) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.claim-card__details dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.claim-card__details dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+.claim-card__details dd {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.claim-card__description {
+  font-size: 0.88rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-bottom: var(--space-3);
+}
+
+.claim-card__rationale {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.claim-card__comments h4 {
+  font-size: 0.82rem;
+  margin-bottom: var(--space-2);
+}
+
+.claim-card__comments ul {
+  list-style: disc;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.claim-card__review {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.claim-card__review label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.claim-card__review textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  resize: vertical;
+}
+
+.claim-card__review-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .claim-card__details dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
