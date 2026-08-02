@@ -98,7 +98,7 @@ jobs:
 - Pull requests → deploy preview, with a status comment on the PR (via `nwtgck/actions-netlify`'s built-in GitHub integration).
 
 ### 7. Update the Auth0 application's allowed URLs
-The Auth0 app created for this project currently only allows `http://localhost:5173`. Once the Netlify production URL is known (e.g. `https://fastclaim-underwriting-ui.netlify.app`), add it to:
+The Auth0 app created for this project currently only allows `http://localhost:5173`. Once the Netlify production URL is known (e.g. `https://fastclaim-uw.netlify.app`), add it to:
 - Allowed Callback URLs
 - Allowed Logout URLs
 - Allowed Web Origins
@@ -116,7 +116,7 @@ via the Auth0 dashboard or the `auth0_update_application` MCP tool — otherwise
 - External: Netlify site (no Git link), updated Auth0 application allowed URLs
 
 ## Implementation status
-- Netlify site created: `fastclaim-underwriting-ui` (Site ID `c243530c-5697-4fd1-aa8e-354d1f55b224`), production URL `https://fastclaim-underwriting-ui.netlify.app`. Not linked to Git — deploys come only from the GitHub Actions workflow.
+- Netlify site created: `fastclaim-uw` (Site ID `c243530c-5697-4fd1-aa8e-354d1f55b224`), production URL `https://fastclaim-uw.netlify.app`. Not linked to Git — deploys come only from the GitHub Actions workflow. (Originally named `fastclaim-underwriting-ui`; renamed via `netlify api updateSite` — `fastclaim.netlify.app` was already taken by an unrelated site.)
 - `NETLIFY_AUTH_TOKEN` reused the token from the local `netlify login` CLI session rather than a separately generated dashboard PAT; functionally equivalent, but worth rotating to a dedicated token later if preferred.
 - All four GitHub repo secrets set (`VITE_API_BASE_URL` was left unset — no deployed backend yet, so the app falls back to its relative `/api/v1` default).
 - Auth0 application's callbacks/logout URLs/web origins updated to include the production domain alongside `localhost:5173`.
